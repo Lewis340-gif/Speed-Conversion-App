@@ -1,0 +1,239 @@
+/* Color Variables */
+:root {
+    --bg-dark: #121212;
+    --card-bg: #1e1e1e;
+    --accent: #00f2ff; /* Mint/Cyan Neon */
+    --text-white: #ffffff;
+    --text-dim: #b0b0b0;
+    --error: #ff4d4d;
+    --success: #00ff88;
+}
+
+/* General Layout */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    box-sizing: border-box;
+}
+
+.brand-title {
+    text-align: center;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0 0 20px 0;
+    font-size: 1.5rem;
+}
+
+/* Tabs */
+.tab-system {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: #2a2a2a;
+    border: none;
+    color: var(--text-dim);
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.tab-btn.active {
+    background: #333;
+    color: var(--accent);
+    box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+/* Settings & Toggles */
+.screen { text-align: center; }
+.hidden { display: none !important; }
+
+.settings section {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+h3 {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.toggle {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: white;
+    padding: 8px 15px;
+    margin: 4px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.toggle.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+    font-weight: bold;
+}
+
+#start-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Study Guide Table */
+.table-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--accent);
+    color: #000;
+    font-weight: bold;
+    padding: 10px 0;
+    border-radius: 8px 8px 0 0;
+}
+
+.table-scroll {
+    max-height: 350px;
+    overflow-y: auto;
+    border: 1px solid #333;
+}
+
+#conversion-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#conversion-table td {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    font-size: 0.9rem;
+}
+
+.unit-label { color: var(--accent); font-weight: bold; }
+
+/* Game Area */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+}
+
+#target-speed {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+}
+
+#target-unit {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+#feedback {
+    height: 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Keypad & Input */
+#user-input-display {
+    background: #000;
+    font-size: 2.5rem;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid #333;
+    min-height: 50px;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.keypad button {
+    height: 65px;
+    font-size: 1.5rem;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.keypad button:active {
+    transform: scale(0.95);
+    background: #444;
+}
+
+#submit-btn {
+    grid-column: span 3;
+    background: var(--success);
+    color: #000;
+    font-weight: bold;
+}
+
+.exit-btn {
+    margin-top: 20px;
+    background: none;
+    border: 1px solid #444;
+    color: var(--text-dim);
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* History Log */
+#history-log {
+    background: #000;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 20px 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.log-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #222;
+    font-size: 0.85rem;
+}
+
+.correct { color: var(--success); }
+.wrong { color: var(--error); }

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeedShift Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1 class="brand-title">SpeedShift Pro</h1>
+        </header>
+
+        <div class="tab-system">
+            <button id="tab-play" class="tab-btn active" onclick="switchTab('menu')">Play Game</button>
+            <button id="tab-study" class="tab-btn" onclick="switchTab('study')">Study Guide</button>
+        </div>
+
+        <div id="menu-screen" class="screen">
+            <div class="settings">
+                <section>
+                    <h3>Game Mode</h3>
+                    <button class="toggle active" onclick="setMode('practice')">Practice</button>
+                    <button class="toggle" onclick="setMode('timed')">Timed</button>
+                </section>
+                
+                <section id="timer-options" class="hidden">
+                    <h3>Duration (sec)</h3>
+                    <button class="toggle" onclick="setDuration(30)">30</button>
+                    <button class="toggle active" onclick="setDuration(60)">60</button>
+                    <button class="toggle" onclick="setDuration(180)">180</button>
+                </section>
+
+                <section>
+                    <h3>Speeds End In</h3>
+                    <button class="toggle" onclick="setEnds(0)">0</button>
+                    <button class="toggle" onclick="setEnds(5)">5</button>
+                    <button class="toggle active" onclick="setEnds('both')">Both</button>
+                </section>
+
+                <section>
+                    <h3>Max Speed</h3>
+                    <button class="toggle active" onclick="setMax(100)">100</button>
+                    <button class="toggle" onclick="setMax(200)">200</button>
+                </section>
+
+                <section>
+                    <h3>Margin of Error</h3>
+                    <button class="toggle" onclick="setMoe(0.1)">10%</button>
+                    <button class="toggle active" onclick="setMoe(0.05)">5%</button>
+                    <button class="toggle" onclick="setMoe(0.02)">2%</button>
+                </section>
+            </div>
+            <button id="start-btn" onclick="startGame()">START GAME</button>
+        </div>
+
+        <div id="study-screen" class="screen hidden">
+            <h3>Conversion Master List</h3>
+            <div class="table-header-grid">
+                <div>MPH to KPH</div>
+                <div>KPH to MPH</div>
+            </div>
+            <div class="table-scroll">
+                <table id="conversion-table">
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen hidden">
+            <div class="stats">
+                <div id="timer-display">Practice Mode</div>
+                <div>Score: <span id="current-score">0</span></div>
+                <div>High: <span id="high-score">0</span></div>
+            </div>
+
+            <div class="display-area">
+                <div id="target-speed">--</div>
+                <div id="target-unit">---</div>
+                <div id="feedback"></div>
+            </div>
+
+            <div class="input-area">
+                <div id="user-input-display">0</div>
+                <div class="keypad">
+                    <button onclick="pressKey('1')">1</button>
+                    <button onclick="pressKey('2')">2</button>
+                    <button onclick="pressKey('3')">3</button>
+                    <button onclick="pressKey('4')">4</button>
+                    <button onclick="pressKey('5')">5</button>
+                    <button onclick="pressKey('6')">6</button>
+                    <button onclick="pressKey('7')">7</button>
+                    <button onclick="pressKey('8')">8</button>
+                    <button onclick="pressKey('9')">9</button>
+                    <button onclick="pressKey('.')">.</button>
+                    <button onclick="pressKey('0')">0</button>
+                    <button onclick="pressKey('back')">⌫</button>
+                    <button id="submit-btn" onclick="submitAnswer()">SUBMIT</button>
+                </div>
+            </div>
+            <button class="exit-btn" onclick="exitGame()">Exit to Menu</button>
+        </div>
+
+        <div id="results-screen" class="screen hidden">
+            <h2>Game Over!</h2>
+            <div class="final-stats">
+                <p>Final Score: <span id="final-score">0</span></p>
+                <p>Accuracy: <span id="accuracy">0%</span></p>
+            </div>
+            <div id="history-log">
+                <h3>Round History</h3>
+                <div class="log-container" id="log-list"></div>
+            </div>
+            <button id="restart-btn" onclick="exitGame()">Back to Menu</button>
+        </div>
+
+    </div> <script src="script.js"></script>
+</body>
+</html>
